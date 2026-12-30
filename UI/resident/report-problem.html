@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report a Problem | SCPRMS</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">SCPRMS</h2>
+
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="my-reports.html">My Reports</a></li>
+            <li><a href="../login.html">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="report-container">
+
+    <section class="report-heading">
+        <h1>Report a Community Problem</h1>
+        <p>
+            Help us improve your neighbourhood.
+            Tell us about a problem that needs attention.
+        </p>
+    </section>
+
+    <section class="report-card">
+
+        <form id="reportForm">
+
+            <div class="form-group">
+                <label for="title">Problem Title *</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Example: Broken streetlight near school"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="category">Problem Category *</label>
+                <select id="category" required>
+                    <option value="">Select problem category</option>
+                    <option value="streetlight">Broken Streetlight</option>
+                    <option value="road">Damaged Road / Pothole</option>
+                    <option value="waste">Waste Management</option>
+                    <option value="drainage">Blocked Drainage</option>
+                    <option value="water">Water Supply Problem</option>
+                    <option value="electricity">Electricity Problem</option>
+                    <option value="public-safety">Public Safety</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Problem Description *</label>
+                <textarea
+                    id="description"
+                    rows="5"
+                    placeholder="Explain the problem and how it affects the community..."
+                    required
+                ></textarea>
+            </div>
+
+            <h3 class="section-subtitle">Problem Location</h3>
+
+            <div class="form-group">
+                <label for="province">Province / City *</label>
+                <select id="province" required>
+                    <option value="">Select province or city</option>
+                    <option>Kigali City</option>
+                    <option>Eastern Province</option>
+                    <option>Western Province</option>
+                    <option>Northern Province</option>
+                    <option>Southern Province</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="district">District *</label>
+                <select id="district" required>
+                    <option value="">Select district</option>
+                    <option>Gasabo</option>
+                    <option>Kicukiro</option>
+                    <option>Nyarugenge</option>
+                    <option>Bugesera</option>
+                    <option>Gatsibo</option>
+                    <option>Kayonza</option>
+                    <option>Kirehe</option>
+                    <option>Ngoma</option>
+                    <option>Nyagatare</option>
+                    <option>Rwamagana</option>
+                    <option>Karongi</option>
+                    <option>Ngororero</option>
+                    <option>Nyabihu</option>
+                    <option>Nyamasheke</option>
+                    <option>Rubavu</option>
+                    <option>Rusizi</option>
+                    <option>Rutsiro</option>
+                    <option>Burera</option>
+                    <option>Gakenke</option>
+                    <option>Gicumbi</option>
+                    <option>Musanze</option>
+                    <option>Rulindo</option>
+                    <option>Gisagara</option>
+                    <option>Huye</option>
+                    <option>Kamonyi</option>
+                    <option>Muhanga</option>
+                    <option>Nyamagabe</option>
+                    <option>Nyanza</option>
+                    <option>Nyaruguru</option>
+                    <option>Ruhango</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="sector">Sector</label>
+                <input
+                    type="text"
+                    id="sector"
+                    placeholder="Enter your sector"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="cell">Cell / Village</label>
+                <input
+                    type="text"
+                    id="cell"
+                    placeholder="Enter cell or village"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="address">Specific Location *</label>
+                <input
+                    type="text"
+                    id="address"
+                    placeholder="Street, nearby school, market or landmark"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="photo">Upload Problem Photograph</label>
+                <input
+                    type="file"
+                    id="photo"
+                    accept="image/*"
+                >
+                <small>Please upload a clear photograph of the problem.</small>
+                <img id="photoPreview" alt="Selected problem photograph"
+                     hidden style="max-width:100%; margin-top:12px; border-radius:8px;">
+            </div>
+
+            <div class="location-notice">
+                <h3>Location information</h3>
+                <p>
+                    Provide an accurate location so responsible
+                    officers can find the problem.
+                </p>
+                <button type="button" id="getLocation"
+                        class="secondary-button">
+                    Get My Current Location
+                </button>
+                <p id="locationMessage" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="latitude">Latitude</label>
+                <input type="text" id="latitude"
+                       placeholder="GPS latitude" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="longitude">Longitude</label>
+                <input type="text" id="longitude"
+                       placeholder="GPS longitude" readonly>
+            </div>
+
+            <div id="reportMessage" role="alert"></div>
+
+            <button type="submit" class="primary-button report-button">
+                Submit Problem Report
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 SCPRMS. Building Better Communities in Rwanda.</p>
+</footer>
+
+<script src="../js/main.js"></script>
+
+</body>
+</html>
